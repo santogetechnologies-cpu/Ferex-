@@ -93,18 +93,17 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%); mask-composite: intersect; }
 .dark .fx-bgimg { filter: brightness(0.55) saturate(0.9) contrast(1.05); }
-.fx-flag { position: absolute; left: 70%; top: 9%; width: 30%; user-select: none; filter: drop-shadow(0 10px 14px rgba(38, 38, 38, 0.25)); }
-/* the flag pole carries on down behind the student, so it never ends in mid air */
+.fx-flag { position: absolute; left: 52%; top: 6%; width: 44%; transform-origin: 3% 6%; animation: fx-sway 5.5s ease-in-out infinite; user-select: none; filter: drop-shadow(0 10px 14px rgba(38, 38, 38, 0.25)); }
+/* the flag pole carries on down behind the wave, so it never ends in mid air */
 .fx-pole { position: absolute; left: 1.2%; width: 3.3%; top: 96%; height: 100%; background: linear-gradient(90deg, #686667, #bababc 30%, #f4f2f3 55%, #77777c 80%, #6d6f74); }
-.fx-student { position: absolute; left: 36%; bottom: 12%; width: 56%; height: auto; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 22px 28px rgba(38, 38, 38, 0.28)); }
-.dark .fx-student { filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 40px rgba(242, 177, 208, 0.12)); }
+.dark @keyframes fx-sway { 0%, 100% { transform: rotate(-0.8deg) skewX(0deg); } 50% { transform: rotate(0.9deg) skewX(-1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .fx-flag { animation: none; } }
 .fx-particle { animation: fx-particle 9s ease-in-out infinite; }
 @keyframes fx-particle { 0%, 100% { transform: translateY(0); opacity: 0.25; } 50% { transform: translateY(-14px); opacity: 0.85; } }
 @media (min-width: 1024px) {
   .fx-scene { position: absolute; inset: 0 0 0 auto; width: 64%; aspect-ratio: auto; }
-  .fx-flag { left: 74%; top: 8%; width: 25%; }
-  .fx-pole { height: 52%; }
-  .fx-student { left: 39%; bottom: 11%; width: 50%; }
+  .fx-flag { left: 56%; top: 6%; width: 36%; }
+  .fx-pole { height: 110%; }
 }
 /* the pale wave that sweeps across the bottom-left of the hero */
 .fx-leftwave { position: absolute; left: 0; bottom: 0; width: 62%; height: 26%; pointer-events: none; }

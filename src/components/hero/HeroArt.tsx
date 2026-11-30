@@ -70,13 +70,13 @@ export const HeroArt: React.FC = () => {
   const still = useStill();
   useParallax(ref);
   return (
-    <div ref={ref} className="fx-scene" role="img" aria-label="A student with her books in front of a European city, with the EU flag">
+    <div ref={ref} className="fx-scene" role="img" aria-label="The EU flag waving in front of a European city">
       {/* the city photograph, faded into the page on its left edge */}
       <motion.div className="fx-layer fx-bg" style={{ ['--d' as any]: '-6px' }} initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease }}>
         <img src="/hero/europe-bg.webp" width={1672} height={941} alt="" className="fx-bgimg" draggable={false} fetchPriority="high" />
       </motion.div>
 
-      {/* the animated EU flag, planted behind the student */}
+      {/* the animated EU flag: its pole runs down behind the wave, and the cloth waves clearly in front of the city */}
       <motion.div className="fx-layer" style={{ ['--d' as any]: '24px' }} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, delay: 0.9, ease }}>
         <div className="fx-flag">
           <img src="/hero/eu-flag.webp" width={343} height={332} alt="" className="block w-full h-auto" draggable={false} />
@@ -84,12 +84,12 @@ export const HeroArt: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* the student: the supplied transparent photograph, untouched */}
-      <motion.div className="fx-layer" style={{ ['--d' as any]: '16px' }} initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.5, ease }}>
-        <img src="/hero/student.webp" width={864} height={996} alt="A smiling student holding her books" className="fx-student" draggable={false} fetchPriority="high" />
+      {/* the same photograph again, with the sky cut out: leaves, dome and buildings stand in front of the flag and its pole */}
+      <motion.div className="fx-layer fx-bg" style={{ ['--d' as any]: '-6px' }} initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, ease }} aria-hidden>
+        <img src="/hero/europe-fg.webp" width={1672} height={941} alt="" className="fx-bgimg" draggable={false} />
       </motion.div>
 
-      {/* waves in front of her, with a plane flying along them */}
+      {/* waves in front, with a plane flying along them */}
       <motion.div className="fx-layer" style={{ ['--d' as any]: '-10px' }} initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.3, delay: 0.8, ease }}>
         <Wave still={still} />
       </motion.div>
