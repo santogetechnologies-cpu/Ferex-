@@ -96,7 +96,7 @@
 .fx-flag { position: absolute; left: 52%; top: 6%; width: 44%; transform-origin: 3% 6%; animation: fx-sway 5.5s ease-in-out infinite; user-select: none; filter: drop-shadow(0 10px 14px rgba(38, 38, 38, 0.25)); }
 /* the flag pole carries on down behind the wave, so it never ends in mid air */
 .fx-pole { position: absolute; left: 1.2%; width: 3.3%; top: 96%; height: 100%; background: linear-gradient(90deg, #686667, #bababc 30%, #f4f2f3 55%, #77777c 80%, #6d6f74); }
-.dark @keyframes fx-sway { 0%, 100% { transform: rotate(-0.8deg) skewX(0deg); } 50% { transform: rotate(0.9deg) skewX(-1.2deg); } }
+@keyframes fx-sway { 0%, 100% { transform: rotate(-0.8deg) skewX(0deg); } 50% { transform: rotate(0.9deg) skewX(-1.2deg); } }
 @media (prefers-reduced-motion: reduce) { .fx-flag { animation: none; } }
 .fx-particle { animation: fx-particle 9s ease-in-out infinite; }
 @keyframes fx-particle { 0%, 100% { transform: translateY(0); opacity: 0.25; } 50% { transform: translateY(-14px); opacity: 0.85; } }
